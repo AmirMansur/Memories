@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friends Gallery — Preserving Our Best Memories</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="default">
+
+  <!-- Loading Spinner -->
+  <div id="loader"><div class="spinner"></div><p class="loader-text">Loading Memories</p></div>
+
+  <!-- Animated Background Layers -->
+  <div class="bg-layer"></div>
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">📸 Friends Gallery</div>
+    <div class="nav-links">
+      <a href="index.html" data-transition>Home</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="page-fade">
+    <section class="hero">
+      <span class="eyebrow">A Private Collection</span>
+      <h1>📸 Friends Gallery</h1>
+      <p class="subtitle">"Preserving Our Best Memories"</p>
+
+      <div class="region-grid">
+
+        <!-- Bihar Card -->
+        <div class="region-card glass" onclick="window.location.href='bihar.html'">
+          <span class="icon">🌾</span>
+          <h2>Bihar</h2>
+          <p>Photos, videos and memories from Bihar.</p>
+          <a href="bihar.html" class="btn" data-transition>Open Bihar</a>
+        </div>
+
+        <!-- Bengal Card -->
+        <div class="region-card glass" onclick="window.location.href='bengal.html'">
+          <span class="icon">🐯</span>
+          <h2>Bengal</h2>
+          <p>Photos, videos and memories from Bengal.</p>
+          <a href="bengal.html" class="btn" data-transition>Open Bengal</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-links">
+        <a href="index.html" data-transition>Home</a>
+        <a href="bihar.html" data-transition>Bihar</a>
+        <a href="bengal.html" data-transition>Bengal</a>
+      </div>
+      <p>Made with <span class="heart">♥</span> to keep our best moments close — Friends Gallery</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

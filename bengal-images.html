@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bengal Images — Friends Gallery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="bengal" data-page-location="bengal" data-page-type="image">
+
+  <div id="loader"><div class="spinner"></div><p class="loader-text">Loading Photos</p></div>
+
+  <div class="bg-layer"></div>
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <canvas id="particles"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-brand">📸 Friends Gallery</div>
+    <div class="nav-links">
+      <a href="index.html" data-transition>Home</a>
+      <a href="bihar.html" data-transition>Bihar</a>
+      <a href="bengal.html" data-transition>Bengal</a>
+    </div>
+  </nav>
+
+  <main class="page-fade">
+
+    <div class="subnav">
+      <a href="bengal.html" class="btn-outline glass" data-transition>← Back</a>
+      <a href="index.html" class="btn-outline glass" data-transition>🏠 Home</a>
+    </div>
+
+    <section class="page-banner">
+      <h1>📷 Bengal Images</h1>
+      <p>A gallery of our favourite frames from Bengal.</p>
+    </section>
+
+    <section id="publicGrid" class="gallery-grid">
+      <p class="empty-note">Loading…</p>
+    </section>
+
+    <section id="privateSection" hidden>
+      <div class="page-banner" style="padding-top:10px; padding-bottom:20px;">
+        <h1 style="font-size:2rem;">🔒 Private Collection</h1>
+      </div>
+      <section id="privateGrid" class="gallery-grid"></section>
+    </section>
+    <p id="lockedNote" class="private-locked-note glass" hidden>
+      There's a private collection here too — <a href="bengal.html" data-transition>unlock it from the Bengal page</a>.
+    </p>
+
+    <footer>
+      <div class="footer-links">
+        <a href="index.html" data-transition>Home</a>
+        <a href="bihar.html" data-transition>Bihar</a>
+        <a href="bengal.html" data-transition>Bengal</a>
+      </div>
+      <p>Made with <span class="heart">♥</span> to keep our best moments close — Friends Gallery</p>
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox">
+    <button class="lightbox-close">✕</button>
+    <img src="" alt="">
+    <div class="cap"><h4></h4><p></p></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

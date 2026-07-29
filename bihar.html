@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bihar — Friends Gallery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="bihar">
+
+  <div id="loader"><div class="spinner"></div><p class="loader-text">Loading Bihar</p></div>
+
+  <div class="bg-layer"></div>
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <canvas id="particles"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-brand">📸 Friends Gallery</div>
+    <div class="nav-links">
+      <a href="index.html" data-transition>Home</a>
+      <a href="bihar.html" data-transition>Bihar</a>
+      <a href="bengal.html" data-transition>Bengal</a>
+    </div>
+  </nav>
+
+  <main class="page-fade">
+
+    <div class="subnav">
+      <a href="index.html" class="btn-outline glass" data-transition>← Back</a>
+      <a href="index.html" class="btn-outline glass" data-transition>🏠 Home</a>
+    </div>
+
+    <section class="page-banner">
+      <h1>🌾 Bihar</h1>
+      <p>Fields of gold, festivals, and family — our memories from Bihar.</p>
+    </section>
+
+    <section class="action-grid">
+      <div class="action-card glass">
+        <span class="icon">📷</span>
+        <h3>Bihar Images</h3>
+        <p>Browse every photograph from our trips to Bihar.</p>
+        <a href="bihar-images.html" class="btn" data-transition>Open Gallery</a>
+      </div>
+
+      <div class="action-card glass">
+        <span class="icon">🎥</span>
+        <h3>Bihar Videos</h3>
+        <p>Watch the moments that photos alone couldn't capture.</p>
+        <a href="bihar-videos.html" class="btn" data-transition>Watch Videos</a>
+      </div>
+
+      <div class="action-card glass">
+        <span class="icon">🔒</span>
+        <h3>Private Bihar Content</h3>
+        <p>Enter the password to unlock our private collection.</p>
+        <button class="btn" data-private-trigger>Unlock</button>
+      </div>
+    </section>
+
+    <section id="privateReveal" class="private-reveal" hidden>
+      <div class="action-card glass">
+        <span class="icon">📷</span>
+        <h3>Private Images</h3>
+        <p>Our most personal photos from Bihar.</p>
+        <a href="bihar-images.html" class="btn" data-transition>View Private Images</a>
+      </div>
+      <div class="action-card glass">
+        <span class="icon">🎥</span>
+        <h3>Private Videos</h3>
+        <p>Unlisted videos, just for us.</p>
+        <a href="bihar-videos.html" class="btn" data-transition>View Private Videos</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="index.html" data-transition>Home</a>
+        <a href="bihar.html" data-transition>Bihar</a>
+        <a href="bengal.html" data-transition>Bengal</a>
+      </div>
+      <p>Made with <span class="heart">♥</span> to keep our best moments close — Friends Gallery</p>
+    </footer>
+  </main>
+
+  <!-- Password Modal (checked server-side via /api/unlock) -->
+  <div id="passwordModal" class="modal-overlay">
+    <div class="modal-box glass">
+      <span class="icon">🔒</span>
+      <h3>Private Bihar Content</h3>
+      <p class="hint">This area is password protected.</p>
+      <input type="password" id="passwordInput" placeholder="Enter password">
+      <div class="modal-actions">
+        <button class="btn-outline glass" data-password-cancel>Cancel</button>
+        <button class="btn" data-password-submit>Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="wrongPasswordToast" class="wrong-password-popup">
+    <span class="shake">⚠️</span> Wrong Password
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

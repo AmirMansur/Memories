@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Friends Gallery</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="admin">
+
+  <div id="loader"><div class="spinner"></div><p class="loader-text">Loading Dashboard</p></div>
+
+  <div class="bg-layer"></div>
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <canvas id="particles"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-brand">🛡️ Admin Panel</div>
+    <div class="nav-links">
+      <a href="index.html" data-transition>View Site</a>
+    </div>
+  </nav>
+
+  <main class="page-fade admin-shell">
+
+    <div class="admin-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Manage every photo and video in Friends Gallery.</p>
+      </div>
+      <button class="btn-outline glass logout-btn" id="logoutBtn">Log Out</button>
+    </div>
+
+    <!-- ==================== STATS ==================== -->
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card glass"><div class="stat-label">Total Images</div><div class="stat-value" id="statImages">–</div></div>
+      <div class="stat-card glass"><div class="stat-label">Total Videos</div><div class="stat-value" id="statVideos">–</div></div>
+      <div class="stat-card glass"><div class="stat-label">Bihar Uploads</div><div class="stat-value" id="statBihar">–</div></div>
+      <div class="stat-card glass"><div class="stat-label">Bengal Uploads</div><div class="stat-value" id="statBengal">–</div></div>
+      <div class="stat-card glass"><div class="stat-label">Private Files</div><div class="stat-value" id="statPrivate">–</div></div>
+      <div class="stat-card glass"><div class="stat-label">Public Files</div><div class="stat-value" id="statPublic">–</div></div>
+    </section>
+
+    <!-- ==================== UPLOAD MANAGER ==================== -->
+    <section class="admin-section">
+      <h2 class="admin-section-title">⬆️ Upload New Content</h2>
+      <form class="upload-form glass" id="uploadForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Content Type</label>
+            <select id="fType" required>
+              <option value="image">Image</option>
+              <option value="video">Video</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Location</label>
+            <select id="fLocation" required>
+              <option value="bihar">Bihar</option>
+              <option value="bengal">Bengal</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Visibility</label>
+            <select id="fVisibility" required>
+              <option value="public">Public</option>
+              <option value="private">Private</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Display Order</label>
+            <input type="number" id="fOrder" value="0" min="0">
+          </div>
+
+          <div class="form-field">
+            <label>Title</label>
+            <input type="text" id="fTitle" placeholder="e.g. Sunset at the ghat" required>
+          </div>
+          <div class="form-field">
+            <label>Date</label>
+            <input type="date" id="fDate">
+          </div>
+
+          <div class="form-field full">
+            <label>Description</label>
+            <textarea id="fDescription" placeholder="A short description of this memory"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label>People (comma separated)</label>
+            <input type="text" id="fPeople" placeholder="Rahul, Amir, Rohan">
+          </div>
+          <div class="form-field">
+            <label>Notes (optional)</label>
+            <input type="text" id="fNotes" placeholder="Any extra notes">
+          </div>
+
+          <div class="form-field">
+            <label>Upload File (image or video)</label>
+            <input type="file" id="fFile" accept="image/*,video/*" required>
+            <div class="file-preview" id="filePreview"></div>
+          </div>
+          <div class="form-field" id="thumbnailField" style="display:none;">
+            <label>Thumbnail (optional, for videos)</label>
+            <input type="file" id="fThumbnail" accept="image/*">
+            <div class="file-preview" id="thumbPreview"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="uploadSubmitBtn">Upload</button>
+        <p class="upload-status" id="uploadStatus"></p>
+      </form>
+    </section>
+
+    <!-- ==================== CONTENT MANAGER ==================== -->
+    <section class="admin-section">
+      <h2 class="admin-section-title">🗂️ Manage Uploads</h2>
+
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search by title…">
+        <select id="filterLocation">
+          <option value="">All Locations</option>
+          <option value="bihar">Bihar</option>
+          <option value="bengal">Bengal</option>
+        </select>
+        <select id="filterType">
+          <option value="">All Types</option>
+          <option value="image">Image</option>
+          <option value="video">Video</option>
+        </select>
+        <select id="filterVisibility">
+          <option value="">All Visibility</option>
+          <option value="public">Public</option>
+          <option value="private">Private</option>
+        </select>
+      </div>
+
+      <div class="content-table-wrap glass">
+        <table class="content-table">
+          <thead>
+            <tr>
+              <th>Preview</th><th>Title</th><th>Location</th><th>Type</th>
+              <th>Visibility</th><th>Order</th><th>Uploaded</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contentTableBody">
+            <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal-overlay">
+    <div class="modal-box glass">
+      <h3>Edit Content</h3>
+      <div class="form-field" style="margin-bottom:12px;">
+        <label>Title</label>
+        <input type="text" id="editTitle">
+      </div>
+      <div class="form-field" style="margin-bottom:12px;">
+        <label>Description</label>
+        <textarea id="editDescription"></textarea>
+      </div>
+      <div class="form-field" style="margin-bottom:12px;">
+        <label>Location</label>
+        <select id="editLocation">
+          <option value="bihar">Bihar</option>
+          <option value="bengal">Bengal</option>
+        </select>
+      </div>
+      <div class="form-field" style="margin-bottom:12px;">
+        <label>Visibility</label>
+        <select id="editVisibility">
+          <option value="public">Public</option>
+          <option value="private">Private</option>
+        </select>
+      </div>
+      <div class="form-field" style="margin-bottom:12px;">
+        <label>Display Order</label>
+        <input type="number" id="editOrder" min="0">
+      </div>
+      <div class="form-field" style="margin-bottom:20px;">
+        <label>People (comma separated)</label>
+        <input type="text" id="editPeople">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline glass" id="editCancelBtn">Cancel</button>
+        <button class="btn" id="editSaveBtn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box glass">
+      <span class="icon">🗑️</span>
+      <h3>Delete this item?</h3>
+      <p class="hint" style="text-align:center;">This can't be undone — the file will be removed permanently.</p>
+      <div class="modal-actions">
+        <button class="btn-outline glass" id="confirmCancelBtn">Cancel</button>
+        <button class="btn" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

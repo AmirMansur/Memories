@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — Friends Gallery</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="admin">
+
+  <div id="loader"><div class="spinner"></div><p class="loader-text">Loading</p></div>
+
+  <div class="bg-layer"></div>
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <canvas id="particles"></canvas>
+
+  <main class="page-fade admin-login-wrap">
+    <div class="admin-login-box glass">
+      <span class="icon">🛡️</span>
+      <h1>Admin Login</h1>
+      <p>Enter the admin password to manage Friends Gallery content.</p>
+      <input type="password" id="adminPasswordInput" placeholder="Admin password" autocomplete="current-password">
+      <button class="btn" id="adminLoginBtn" style="width:100%;">Log In</button>
+      <p id="loginError" class="upload-status error" style="display:none; margin-top:16px;">Wrong Password</p>
+    </div>
+  </main>
+
+  <div id="wrongPasswordToast" class="wrong-password-popup">
+    <span class="shake">⚠️</span> Wrong Password
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const input = document.getElementById('adminPasswordInput');
+    const btn = document.getElementById('adminLoginBtn');
+    const errorMsg = document.getElementById('loginError');
+    const toast = document.getElementById('wrongPasswordToast');
+
+    async function attemptLogin() {
+      const password = input.value.trim();
+      if (!password) return;
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          window.location.href = 'admin-dashboard.html';
+        } else {
+          errorMsg.style.display = 'block';
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2200);
+          input.value = '';
+          input.focus();
+        }
+      } catch (err) {
+        errorMsg.textContent = 'Could not reach the server. Is it running?';
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    btn.addEventListener('click', attemptLogin);
+    input.addEventListener('keyup', e => { if (e.key === 'Enter') attemptLogin(); });
+
+    // If already logged in, skip straight to the dashboard
+    fetch('/api/admin/session').then(r => r.json()).then(d => {
+      if (d.isAdmin) window.location.href = 'admin-dashboard.html';
+    });
+  </script>
+</body>
+</html>
